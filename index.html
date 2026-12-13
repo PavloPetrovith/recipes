@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Кухонний помічник</title>
+<meta name="claude:search" content="Кухонний помічник: українські рецепти сніданків, обідів, вечер і перекусів. Пошук за продуктами з холодильника, фільтри за часом, складністю й дієтою, перерахунок порцій, таймери, режим «Готую зараз», обране і список покупок.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+--bg:#faf5ec;--cd:#fffdf8;--tx:#2b2118;--mu:#6f604f;--ln:#e8dcc8;--ac:#c4572f;--ol:#6b7a3a;--mu2:#d9a21b;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1814;--cd:#27201a;--tx:#f3e9da;--mu:#b3a28d;--ln:#3b3128;--ac:#e0714a;--ol:#9bb04f;--mu2:#e8b93a;--on:#1d1814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1814;--cd:#27201a;--tx:#f3e9da;--mu:#b3a28d;--ln:#3b3128;--ac:#e0714a;--ol:#9bb04f;--mu2:#e8b93a;--on:#1d1814;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.45 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:10px 14px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--ln)}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0}
+h1{font-size:21px;color:var(--ac)}
+.hb{display:flex;gap:6px}.hb button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 40px}
+#q{width:100%;padding:14px 16px;font:inherit;font-size:17px;border:2px solid var(--ln);border-radius:14px;background:var(--cd);color:var(--tx)}
+.ch{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.ch button{white-space:nowrap;border-radius:99px;min-height:38px;padding:6px 14px}
+.ch button.on{background:var(--ol);color:var(--on);border-color:var(--ol)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.cd{padding:0;text-align:left;overflow:hidden;display:block;width:100%}
+.tl{display:grid;place-items:center;font-size:56px;height:120px;background:color-mix(in srgb,var(--cc) 28%,var(--cd))}
+.tl.big{height:180px;font-size:90px}
+.c0{--cc:#d9a21b}.c1{--cc:#6b7a3a}.c2{--cc:#c4572f}.c3{--cc:#8a5a3b}
+.bd{padding:10px 12px;display:grid;gap:2px}.bd b{font:700 17px Lora,Georgia,serif}
+.mu{color:var(--mu);margin:4px 0}.mt{color:var(--ol);font-weight:600}
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}
+.ov[hidden]{display:none}
+#sh{z-index:25}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:2}
+.dc{max-width:720px;margin:0 auto;padding:0 16px 24px}
+.sv{display:flex;align-items:center;gap:14px;margin:10px 0}.sv button{width:48px;font-size:22px}
+.il{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ig{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left}
+.ig.h{text-decoration:line-through;opacity:.5}.ig i{font-style:normal;color:var(--mu)}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-left:4px}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pr{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+h3{margin:18px 0 6px}
+.sl{padding-left:22px}.sl li{margin:0 0 14px}
+.tm{background:var(--mu2);color:#2b2118;border-color:var(--mu2);min-height:36px;padding:4px 12px;margin-left:6px;font-weight:600}
+#ck{display:flex;flex-direction:column;z-index:30;padding-left:16px;padding-right:16px}
+#ck[hidden]{display:none}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);padding-top:12px}
+.cs{flex:1;display:grid;align-items:center;font:600 clamp(26px,6.5vw,44px)/1.3 Lora,Georgia,serif;padding:12px 0}
+.cn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cn button{min-height:84px;font-size:24px;font-weight:700}
+.tm.big{min-height:64px;font-size:22px;margin:0 0 16px;width:100%}
+#tb{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:40;display:grid;gap:6px;pointer-events:none}
+.tt{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--tx);color:var(--bg);border-radius:12px;padding:6px 8px 6px 14px}
+.tt b{margin-left:auto;font-size:20px;font-variant-numeric:tabular-nums}
+.tt button{min-height:36px;padding:2px 10px;background:transparent;color:inherit;border-color:currentColor}
+.tt.dn{background:var(--ac);color:var(--on)}
+:root{--bg:#fff6e5;--cd:#fff;--tx:#16131a;--mu:#5b5463;--ln:#16131a;--sh:#16131a;--ac:#ff5a36;--ol:#c8f560;--mu2:#ffd23f;--on:#16131a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111a;--cd:#1f1b28;--tx:#f5f1ff;--mu:#aaa3ba;--ln:#6a5f94;--sh:#050408;--ac:#ff7a5c;--ol:#c8f560;--mu2:#ffd23f;--on:#16131a}}
+:root[data-theme="dark"]{--bg:#14111a;--cd:#1f1b28;--tx:#f5f1ff;--mu:#aaa3ba;--ln:#6a5f94;--sh:#050408;--ac:#ff7a5c;--ol:#c8f560;--mu2:#ffd23f;--on:#16131a}
+body{background-image:radial-gradient(circle at 92% -8%,rgba(185,164,255,.4),transparent 38%),radial-gradient(circle at -8% 18%,rgba(255,210,63,.35),transparent 34%);background-attachment:fixed}
+button{border:2px solid var(--ln);border-radius:14px;box-shadow:3px 3px 0 var(--sh);font-weight:600;transition:transform .1s,box-shadow .1s}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+button:disabled{opacity:.45;box-shadow:none}
+header{border-bottom:2px solid var(--ln);flex-wrap:wrap}
+h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(15px,4.6vw,20px);font-weight:800;color:var(--tx)}
+h1 mark{background:var(--ol);color:#16131a;padding:1px 8px;border-radius:8px;display:inline-block;transform:rotate(-2deg)}
+h2{font-size:24px;font-weight:800;line-height:1.15}h3{font-size:16px;font-weight:600}
+.hb button{box-shadow:2px 2px 0 var(--sh);padding:8px 12px}.hb button.on{border-color:var(--ln)}
+#q{border:2px solid var(--ln);border-radius:16px;box-shadow:4px 4px 0 var(--sh);padding:14px 18px}
+.ch{padding:6px 4px 8px}.ch button{box-shadow:2px 2px 0 var(--sh)}.ch button.on{border-color:var(--ln)}
+.gr{gap:18px}
+.cd{border-radius:20px;box-shadow:4px 4px 0 var(--sh)}.cd:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.c0{--cc:#ffd23f}.c1{--cc:#7fe5c0}.c2{--cc:#ff9f8a}.c3{--cc:#b9a4ff}
+.tl{background-color:var(--cc);background-image:radial-gradient(rgba(0,0,0,.13) 1.5px,transparent 1.5px);background-size:14px 14px;border-bottom:2px solid var(--ln);font-size:64px}
+.tl.big{font-size:96px}
+.bd{padding:12px 14px}.bd b{font:600 14px/1.3 Unbounded,Onest,system-ui,sans-serif}
+.mt{display:inline-block;justify-self:start;background:var(--ol);color:#16131a;padding:1px 10px;border-radius:99px;font-size:14px;margin-top:4px}
+.sv b{font:600 16px Unbounded,Onest,system-ui,sans-serif}
+.ig{box-shadow:2px 2px 0 var(--sh)}.ig.h{box-shadow:none}
+.pr,.tm{border-color:var(--ln)}
+.cs{font:700 clamp(24px,6.5vw,42px)/1.25 Onest,system-ui,sans-serif}
+.cn button{border-radius:22px;box-shadow:4px 4px 0 var(--sh)}
+.tt{border:2px solid var(--ln);box-shadow:3px 3px 0 var(--sh)}.tt button{box-shadow:none}
+:root[data-theme="dark"]{--bg:#0c0a10;--cd:#171320;--tx:#f5f1ff;--mu:#aaa3ba;--ln:#5a4f80;--sh:#000;--ac:#ff7a5c;--ol:#c8f560;--mu2:#ffd23f;--on:#16131a}
+:root[data-theme="dark"] body{background-image:radial-gradient(circle at 92% -8%,rgba(185,164,255,.2),transparent 38%),radial-gradient(circle at -8% 18%,rgba(255,210,63,.12),transparent 34%)}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs button{flex:1}.tabs button.on{background:var(--ol);color:var(--on)}
+#ai{width:100%;padding:14px 18px;font:inherit;font-size:17px;border:2px solid var(--ln);border-radius:16px;background:var(--cd);color:var(--tx);box-shadow:4px 4px 0 var(--sh)}
+#ao{margin-top:14px}
+:root{--bg:#f6f2fb;--cd:#fff;--tx:#17131d;--mu:#625a6e;--ln:rgba(23,19,29,.12);--sh:rgba(23,19,29,.28)}
+:root[data-theme="dark"]{--bg:#09080d;--cd:#16121d;--tx:#f5f1ff;--mu:#a9a1ba;--ln:rgba(255,255,255,.12);--sh:rgba(0,0,0,.6)}
+body{background-image:radial-gradient(60% 40% at 90% 0%,rgba(142,91,255,.16),transparent),radial-gradient(50% 35% at 0% 20%,rgba(255,179,71,.22),transparent)}
+:root[data-theme="dark"] body{background-image:radial-gradient(60% 40% at 90% 0%,rgba(142,91,255,.3),transparent),radial-gradient(50% 35% at 0% 22%,rgba(255,94,98,.18),transparent)}
+button,.hb button,.ch button,.ig,.cn button,.tt,#q,#ai,.cd,.cd:hover,button:active{box-shadow:none}
+button{border:1px solid var(--ln);border-radius:16px;background:var(--cd)}
+header,.dh{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header{border-bottom:1px solid var(--ln)}
+h1 mark{background:linear-gradient(135deg,#c8f560,#7fe5c0);transform:none;border-radius:10px}
+.pr{background:linear-gradient(135deg,#e5471f,#d62f6b);color:#fff;border:0}
+.tm{background:linear-gradient(135deg,#ffd23f,#ffb347);border:0;color:#2b1d10}
+.tabs{background:var(--cd);padding:5px;border-radius:99px;border:1px solid var(--ln)}
+.tabs button{border:0;border-radius:99px;background:transparent}
+.tabs button.on,.ch button.on{background:linear-gradient(135deg,#c8f560,#7fe5c0);color:#16131a;border-color:transparent}
+#q{border:1px solid var(--ln);border-radius:99px;padding:15px 22px;background:var(--cd)}
+#ai{border:1px solid var(--ln);border-radius:22px}
+.ig{border-radius:16px}.cn button{border-radius:26px}
+.tt{background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:20px;box-shadow:0 12px 30px -10px var(--sh)}
+.tt.dn{background:linear-gradient(135deg,#e5471f,#d62f6b);color:#fff;border:0}
+.c0{--g:linear-gradient(135deg,#ffb347,#ff6b6b)}.c1{--g:linear-gradient(135deg,#38ef7d,#11998e)}.c2{--g:linear-gradient(135deg,#8e5bff,#ff5fa2)}.c3{--g:linear-gradient(135deg,#ffe259,#ffa751)}
+.cd{border:1px solid var(--ln);border-radius:28px;background:var(--cd);box-shadow:0 18px 36px -20px var(--sh)}
+.cd:hover{transform:translateY(-3px);box-shadow:0 22px 40px -18px var(--sh)}
+.tl{position:relative;isolation:isolate;overflow:hidden;height:170px;font-size:76px;border-bottom:0;background:var(--g);text-shadow:0 8px 14px rgba(0,0,0,.28)}
+.tl::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:124px;height:124px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#efe9e0 62%,#d6cec2);box-shadow:0 14px 26px rgba(0,0,0,.28),inset 0 0 0 8px rgba(255,255,255,.55)}
+.tl::after{content:"";position:absolute;z-index:-1;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2)}
+.tl[style]::before,.tl[style]::after{display:none}
+.tl.big{height:260px;font-size:120px;border-radius:0 0 34px 34px}.tl.big::before{width:190px;height:190px}
+.bd{padding:14px 16px 16px}
+@media(max-width:520px){.gr{grid-template-columns:1fr 1fr;gap:12px}.tl{height:128px;font-size:54px}.tl::before{width:90px;height:90px}.cd{border-radius:22px}.bd{padding:10px 12px 12px}.bd b{font-size:12.5px}.bd .mu{font-size:13px}}
+
+.tip{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:6px 0}
+.dh{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.dh button,.dh b{pointer-events:auto}.dh button{background:var(--cd)}
+.tl.big{background:transparent;height:200px;border-radius:0;text-shadow:none}.tl.big::after{display:none}
+.tl.big[style]{margin:0 16px;height:240px;border-radius:28px}
+#bs{font-size:20px;min-height:52px;padding:8px 18px;background:linear-gradient(135deg,#e5471f,#d62f6b);color:#fff;border:0;font-weight:700}
+#bs span{background:#fff;color:#d62f6b;border-radius:99px;padding:0 10px;margin-left:4px}
+#sh .sr{font-size:18px;padding:12px 14px;background:var(--cd);border:1px solid var(--ln);border-radius:16px}
+#sh .dh b{font-size:22px}#sh .ac button{min-height:56px;font-size:18px}
+</style>
+</head>
+<body>
+<header><h1>Кухонний <mark>помічник</mark></h1><div class="hb"><button id="bf">♥ Обране</button><button id="bs">🛒 <span id="n">0</span></button><button id="bt" aria-label="Змінити тему">◐</button></div></header>
+<main>
+<div class="tabs"><button id="tr" class="on">🍽 Рецепти</button><button id="ta">✨ Помічник</button></div>
+<div id="v1">
+<input id="q" type="search" placeholder="Що в холодильнику? яйця, сир, хліб, курка…" aria-label="Що в холодильнику?">
+<div id="fl"></div>
+<div id="ls" class="gr"></div>
+</div>
+<div id="v2" hidden><h2>Помічник</h2><p class="mu">Напиши, які продукти є вдома: помічник запропонує страви з них і підбере найближчі рецепти. Працює без інтернету.</p><textarea id="ai" rows="3" placeholder="Наприклад: яйця, сир, хліб, помідор" aria-label="Продукти"></textarea><div class="ac"><button class="pr" id="ag">✨ Скласти страву</button></div><div id="ao" aria-live="polite"></div></div>
+<input type="file" id="pf" accept="image/*" hidden>
+</main>
+<div class="ov" id="dt" hidden></div><div class="ov" id="ck" hidden></div><div class="ov" id="sh" hidden></div><div id="tb"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=localStorage.getItem('kp_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem('kp_'+k,JSON.stringify(v))}catch(e){}}
+var R=[
+{id:1,c:0,n:'Омлет із сиром і помідором',e:'🍳',t:15,d:1,s:2,g:'vgp',i:[['яйця',4,'шт'],['молоко',60,'мл'],['сир твердий',60,'г'],['помідор',1,'шт'],['вершкове масло',10,'г'],['зелень (кріп чи петрушка)',10,'г'],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Сир натри на середній тертці, помідор наріж дрібними кубиками, зелень посічи.'],['Збий яйця з молоком, сіллю й перцем виделкою або вінчиком, щоб маса була однорідною, але без пишної піни.'],['Розігрій пательню діаметром 20–24 см на середньому вогні, розтопи в ній масло так, щоб воно не потемніло.',60],['Влий яєчну суміш. Щойно краї схопляться, відсувай їх лопаткою до центру, даючи рідині затікати на дно.',90],['Зменш вогонь до малого, виклади на половину омлету помідори й сир, накрий кришкою.',120],['Склади омлет навпіл, посип зеленню й подавай одразу, поки він ніжний.']],tp:'Не пересмажуй: омлет доходить від залишкового тепла, тому знімай його, поки зверху ще є легкий блиск.'},
+{id:2,c:0,n:'Сирники',e:'🥞',t:35,d:2,s:4,g:'v',i:[['сир кисломолочний',500,'г'],['яйця',1,'шт'],['борошно',110,'г'],['цукор',30,'г'],['ванільний цукор',1,'ч.л.'],['сметана для подачі',100,'г'],['олія для смаження',3,'ст.л.',1],['сіль',0,'',1]],st:[['Якщо сир вологий, перекинь його на сито чи марлю, щоб стекла сироватка. Тоді сирники не розповзатимуться.',900],['Розімни сир виделкою до дрібних крупинок, додай яйце, цукор, ванільний цукор і щіпку солі.'],['Всип 80 г борошна й замісь м’яке тісто, яке тримає форму, але трохи липне до рук.'],['Решту борошна висип на дошку. Відділяй шматки тіста по 2 ст.л., обваляй у борошні й сформуй кружечки завтовшки близько 1,5 см.'],['Розігрій пательню з олією на середньому вогні. Обсмажуйте з одного боку на середньому вогні до золотистої скоринки.',180],['Переверніть сирники, накрийте кришкою й смажте з другого боку, щоб серединка пропеклась.',180],['Виклади на паперовий рушник, щоб зникла зайва олія. Подавай зі сметаною, медом чи ягодами.']],tp:'Тісто має бути трохи липким. Якщо додати забагато борошна, сирники вийдуть сухими й тугими.'},
+{id:3,c:0,n:'Вівсянка з бананом',e:'🥣',t:12,d:1,s:1,g:'v',i:[['вівсяні пластівці',60,'г'],['молоко',250,'мл'],['банан',1,'шт'],['мед',1,'ч.л.'],['волоські горіхи',15,'г'],['кориця мелена',0,'',1],['сіль',0,'',1]],st:[['Влий молоко в каструльку з щіпкою солі й доведи майже до кипіння на середньому вогні.'],['Всип пластівці, зменш вогонь і вари, постійно помішуючи, поки каша загусне.',300],['Зніми з вогню, накрий кришкою й дай настоятись.',120],['Половину банана розімни виделкою й вмішай у кашу, решту наріж кружальцями.'],['Виклади кашу в піалу, додай банан, подрібнені горіхи, мед і дрібку кориці.']],tp:'Для густішої каші візьми менше молока, для рідшої додай ложку-дві гарячої води.'},
+{id:21,c:0,n:'Шакшука',e:'🍳',t:30,d:1,s:2,g:'vgp',i:[['яйця',4,'шт'],['помідор',4,'шт'],['болгарський перець',1,'шт'],['цибуля',1,'шт'],['часник',2,'зуб.'],['паприка',1,'ч.л.'],['зелень',10,'г'],['хліб для подачі',2,'скибки'],['олія',2,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Цибулю й перець наріж дрібними кубиками, часник подрібни, помідори наріж або натри на крупній тертці.'],['Обсмаж цибулю й перець на олії до м’якості.',300],['Додай часник і паприку на 30 секунд, потім помідори, сіль і перець.'],['Туши соус на середньому вогні, поки він загусне, як густий кетчуп.',600],['Ложкою зроби в соусі 4 заглиблення й вбий у кожне яйце.'],['Накрий кришкою й готуй на малому вогні, поки білки схоплюються, а жовтки лишаються рідкими.',300],['Посип зеленню й подавай просто в пательні з хлібом.']],tp:'Хочеш твердіші жовтки: тримай під кришкою ще 1–2 хвилини.'},
+{id:22,c:0,n:'Тонкі млинці',e:'🥞',t:40,d:2,s:4,g:'v',i:[['борошно',200,'г'],['молоко',500,'мл'],['яйця',2,'шт'],['цукор',15,'г'],['вершкове масло для змащування',20,'г'],['олія в тісто',2,'ст.л.',1],['сіль',0,'',1]],st:[['Збий яйця з цукром і щіпкою солі.'],['Влий половину теплого молока, всип борошно й вимішай до гладкості без грудочок.'],['Влий решту молока й олію. Тісто має бути рідким, як нежирні вершки.'],['Дай тісту постояти, щоб клейковина розслабилась і млинці не рвалися.',900],['Розігрій пательню, змасти маслом і влий половник тіста, швидко обертаючи пательню, щоб воно розтеклось тонким шаром.'],['Смаж 1 хвилину до золотистих країв, переверни й смаж ще 30 секунд.',90],['Складай стопкою, змащуючи маслом. Подавай із сиром, медом чи ягодами.']],tp:'Перший млинець часто виходить невдалим, бо пательня ще не розігрілась. Це нормально.'},
+{id:23,c:0,n:'Вівсяні панкейки з бананом',e:'🥞',t:25,d:1,s:2,g:'v',i:[['вівсяні пластівці',100,'г'],['банан',2,'шт'],['яйця',2,'шт'],['молоко',80,'мл'],['розпушувач',1,'ч.л.'],['мед для подачі',1,'ст.л.'],['олія',1,'ст.л.',1],['сіль',0,'',1]],st:[['Подрібни пластівці блендером у грубе борошно.'],['Розімни банани виделкою, додай яйця й молоко та змішай.'],['Додай вівсяне борошно, розпушувач і щіпку солі, дай тісту постояти.',300],['Розігрій пательню на середньому вогні, злегка змасти олією й клади тісто ложками по 2 ст.л.'],['Смаж, поки на поверхні з’являться бульбашки, а краї стануть матовими.',150],['Переверни й смаж з другого боку.',120],['Подавай із медом, ягодами чи йогуртом.']],tp:'Не роби вогонь сильним: банан легко пригорає, а середина лишається сирою.'},
+{id:4,c:1,n:'Курячий суп із вермішеллю',e:'🍲',t:50,d:2,s:4,g:'p',i:[['куряче філе',400,'г'],['картопля',3,'шт'],['морква',1,'шт'],['цибуля',1,'шт'],['вермішель',60,'г'],['лавровий лист',1,'шт'],['зелень',15,'г'],['вода',2000,'мл',1],['олія',1,'ст.л.',1],['сіль',0,'',1],['чорний перець горошком',0,'',1]],st:[['Промий філе, залий 2 л холодної води, посоли, доведи до кипіння на середньому вогні й зніми піну шумівкою.'],['Зменш вогонь до малого, додай лавровий лист і перець горошком, вари без кришки.',1200],['Тим часом почисти овочі: картоплю наріж кубиками, моркву кружальцями, цибулю дрібно посічи.'],['Обсмаж цибулю й моркву на олії до м’якості.',300],['Дістань філе з бульйону, поклади картоплю й вари до майже готовності.',600],['Додай засмажку й вермішель, вари, поки вермішель стане м’якою.',300],['Розбери філе на волокна, поверни в суп, перевір сіль. Накрий кришкою й дай настоятись, потім посип зеленню.',300]],tp:'Бульйон буде прозорішим, якщо варити його на малому вогні й вчасно зняти піну.'},
+{id:5,c:1,n:'Гречка з грибами',e:'🍄',t:35,d:1,s:3,g:'vg',i:[['гречка',200,'г'],['печериці',300,'г'],['цибуля',1,'шт'],['часник',1,'зуб.'],['вершкове масло',15,'г'],['зелень',10,'г'],['вода',400,'мл',1],['олія',2,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Гречку перебери й промий у друшляку холодною водою, поки вода стане прозорою.'],['Доведи 400 мл води до кипіння, посоли, всип гречку, накрий кришкою й вари на малому вогні, не відкриваючи.',900],['Цибулю наріж дрібно, гриби пластинками, часник подрібни.'],['Обсмаж цибулю на олії до прозорості.',180],['Додай гриби й смаж на сильному вогні, поки випарується волога й з’явиться золота скоринка.',480],['Додай часник, сіль і перець, смаж ще хвилину.',60],['Поклади в гречку масло, накрий рушником і дай настоятись.',300],['Змішай гречку з грибами або подавай окремо, посипавши зеленню.']],tp:'Не солі гриби на початку: з сіллю вони пускають сік і тушкуються, а не смажаться.'},
+{id:6,c:1,n:'Паста з куркою в томатах',e:'🍝',t:35,d:2,s:3,g:'p',i:[['спагеті',250,'г'],['куряче філе',300,'г'],['томати у власному соку',400,'г'],['цибуля',1,'шт'],['часник',2,'зуб.'],['пармезан',30,'г'],['сухий орегано',1,'ч.л.'],['олія',2,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Наріж філе кубиками по 2 см, посоли й поперчи. Цибулю дрібно наріж, часник подрібни, пармезан натри.'],['Доведи до кипіння 3 л води й посоли її (приблизно 1 ст.л. солі).'],['Обсмаж курку на олії на сильному вогні до золотистих боків.',420],['Додай цибулю й смаж до м’якості, потім часник на 30 секунд.',180],['Влий томати, розімни їх лопаткою, додай орегано й туши на малому вогні, поки соус загусне.',480],['Звари спагеті на хвилину менше, ніж написано на пачці, і залиш склянку відвару.',480],['Перекинь пасту в соус, додай трохи відвару, перемішай і прогрій.',60],['Подавай із пармезаном.']],tp:'Склянка води від пасти зробить соус шовковистим і допоможе йому «прилипнути» до спагеті.'},
+{id:24,c:1,n:'Український борщ',e:'🍲',t:110,d:2,s:6,g:'p',i:[['яловичина на кістці',500,'г'],['буряк',2,'шт'],['капуста білокачанна',300,'г'],['картопля',3,'шт'],['морква',1,'шт'],['цибуля',1,'шт'],['томатна паста',2,'ст.л.'],['часник',2,'зуб.'],['лимонний сік',1,'ст.л.'],['сметана для подачі',150,'г'],['зелень',20,'г'],['лавровий лист',2,'шт'],['вода',2500,'мл',1],['олія',3,'ст.л.',1],['сіль',0,'',1],['цукор',0,'',1]],st:[['Залий м’ясо 2,5 л холодної води, доведи до кипіння й зніми піну. Посоли, додай лавровий лист.'],['Вари бульйон на малому вогні до м’якого м’яса.',3600],['Буряк натри на крупній тертці й збризни лимонним соком, щоб він зберіг колір. Моркву натри, цибулю наріж.'],['Обсмаж цибулю й моркву на олії до м’якості.',300],['Додай буряк і томатну пасту, туши під кришкою на малому вогні.',600],['Картоплю наріж кубиками, капусту тонкою соломкою.'],['Дістань м’ясо, у бульйон поклади картоплю й вари.',600],['Додай капусту й вари.',300],['Поклади засмажку, подрібнений часник і щіпку цукру, поверни м’ясо, розібране на шматки, і прогрій.',300],['Дай борщу настоятись під кришкою, потім подавай зі сметаною й зеленню.',900]],tp:'На другий день борщ ще смачніший. Лимонний сік чи оцет допомагають зберегти яскравий червоний колір.'},
+{id:25,c:1,n:'Плов із куркою',e:'🍚',t:90,d:2,s:4,g:'gp',i:[['рис довгозернистий пропарений',300,'г'],['курячі стегна',600,'г'],['морква',2,'шт'],['цибуля',2,'шт'],['часник',5,'зуб.'],['зіра',1,'ч.л.'],['куркума',0.5,'ч.л.'],['олія',5,'ст.л.',1],['вода',600,'мл',1],['сіль',0,'',1]],st:[['Рис промий кілька разів до прозорої води, залий теплою підсоленою водою й залиш.',1800],['Курку наріж порціями, моркву соломкою, цибулю півкільцями.'],['У казані чи товстостінній глибокій сковороді розігрій олію й обсмаж курку до золотистої скоринки.',600],['Додай цибулю й смаж до м’якості.',300],['Додай моркву, зіру, куркуму й сіль, смаж, постійно помішуючи.',300],['Залий гарячою водою так, щоб вона була на 1 см вище м’яса, додай зубчики часнику й туши на малому вогні.',900],['Злий воду з рису й висип його рівним шаром, не мішаючи. Долий окропу на 1 см вище рису й доведи до кипіння.'],['Коли вода майже википить, збери рис горкою, проколи в кількох місцях, накрий кришкою й залиш на найменшому вогні.',1200],['Вимкни вогонь, дай постояти під кришкою, потім обережно перемішай і подавай.',600]],tp:'Не мішай рис під час варіння: так зерна лишаються розсипчастими.'},
+{id:26,c:1,n:'Салат «Цезар» із куркою',e:'🥗',t:25,d:1,s:2,g:'p',i:[['куряче філе',250,'г'],['салат романо',200,'г'],['хліб',2,'скибки'],['пармезан',40,'г'],['майонез',3,'ст.л.'],['лимонний сік',1,'ст.л.'],['часник',2,'зуб.'],['гірчиця',1,'ч.л.'],['олія',2,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Філе посоли, поперчи й обсмаж на олії на середньо-сильному вогні з двох боків до золотистої скоринки.',480],['Зніми з вогню й дай відпочити, щоб сік не витік, потім наріж скибками.',300],['Хліб наріж кубиками й підсуши на сухій пательні чи в духовці при 180 °C з одним подрібненим зубчиком часнику.',300],['Для соусу змішай майонез, лимонний сік, гірчицю, другий зубчик часнику й жменю натертого пармезану.'],['Салат порви руками й змішай із соусом.'],['Виклади на тарілку, додай курку, грінки й пармезан стружкою.']],tp:'Салат рви руками, а не ріж ножем: так він довше лишається хрустким.'},
+{id:7,c:2,n:'Запечена курка з картоплею',e:'🍗',t:60,d:2,s:4,g:'gp',i:[['курячі стегна',800,'г'],['картопля',800,'г'],['часник',4,'зуб.'],['паприка',2,'ч.л.'],['сушений чебрець',1,'ч.л.'],['лимон',0.5,'шт'],['олія',3,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Розігрій духовку до 200 °C (верхній і нижній нагрів).'],['Картоплю почисти й наріж дольками завтовшки 2 см, обсуши рушником.'],['Змішай олію, паприку, чебрець, сіль, перець і подрібнений часник.'],['Половиною суміші натри курку, іншою заправ картоплю. Дай постояти.',600],['Виклади картоплю на деко одним шаром, зверху поклади курку шкірою догори.'],['Запікай, потім переверни картоплю й полий соком, що витік.',1500],['Запікай до золотистої скоринки.',900],['Дай відпочити, збризни лимонним соком і подавай.',300]],tp:'Курка готова, коли в найтовстішому місці стегна витікає прозорий сік, а температура сягає 74–75 °C.'},
+{id:8,c:2,n:'Лосось із броколі',e:'🐟',t:20,d:2,s:2,g:'gp',i:[['філе лосося',300,'г'],['броколі',250,'г'],['лимон',0.5,'шт'],['вершкове масло',15,'г'],['часник',1,'зуб.'],['кріп',5,'г'],['олія',1,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Дістань рибу з холодильника за 15 хвилин до смаження, обсуши рушником, посоли й поперчи з обох боків.'],['Броколі розбери на суцвіття, часник подрібни, лимон розріж навпіл.'],['Доведи воду до кипіння, посоли й бланшуй броколі, потім перекинь у холодну воду, щоб зберегти яскравий колір.',180],['Розігрій сковороду з олією на середньо-сильному вогні. Поклади лосось шкірою вниз і притисни лопаткою на 10 секунд.'],['Смаж, не чіпаючи, поки шкірка не стане хрусткою, а риба побіліє на дві третини товщини.',240],['Переверни, додай масло й часник, поливай рибу маслом зі сковороди.',120],['Додай броколі й прогрій.',60],['Збризни лимоном, посип кропом і подавай.']],tp:'Лосось найсмачніший, коли в центрі лишається ніжно-рожевим. Перетримаєш, і він стане сухим.'},
+{id:9,c:2,n:'Овочеве рагу',e:'🥘',t:50,d:1,s:4,g:'vg',i:[['баклажан',1,'шт'],['кабачок',1,'шт'],['болгарський перець',2,'шт'],['помідор',3,'шт'],['цибуля',1,'шт'],['часник',3,'зуб.'],['зелень',15,'г'],['сушений чебрець',1,'ч.л.'],['олія',3,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Баклажан наріж кубиками по 2 см, посип сіллю на 10 хвилин, потім відтисни й обсуши.',600],['Кабачок, перець і цибулю наріж кубиками, помідори наріж дрібніше.'],['У глибокій сковороді обсмаж баклажани на олії до легкої золотистості й виклади на тарілку.',360],['У ту ж сковороду додай цибулю й перець, смаж до м’якості.',300],['Додай кабачок і помідори, посоли, поперчи, додай чебрець і поверни баклажани.'],['Накрий кришкою й туши на малому вогні, іноді обережно помішуючи.',1200],['Додай подрібнений часник і зелень, прогрій хвилину й зніми з вогню.',60]],tp:'Рагу ще смачніше наступного дня, коли смаки встигають поєднатися.'},
+{id:27,c:2,n:'Деруни',e:'🥔',t:40,d:2,s:3,g:'v',i:[['картопля',700,'г'],['цибуля',1,'шт'],['яйця',1,'шт'],['борошно',40,'г'],['сметана для подачі',100,'г'],['олія',4,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Картоплю й цибулю натри на дрібній тертці, відтисни надлишок рідини через сито чи марлю.'],['Злий рідину, залиш на дні крохмаль і поверни його до маси. Додай яйце, борошно, сіль і перець.'],['Розігрій олію в пательні на середньо-сильному вогні. Клади масу ложкою, розрівнюючи до товщини близько 1 см.'],['Смаж до золотистої скоринки.',240],['Переверни й смаж з другого боку.',240],['Викладай на паперовий рушник і подавай гарячими зі сметаною.']],tp:'Масу готуй безпосередньо перед смаженням: натерта картопля швидко темніє.'},
+{id:28,c:2,n:'Курка у вершковому соусі з рисом',e:'🍗',t:40,d:2,s:3,g:'p',i:[['куряче філе',450,'г'],['рис',200,'г'],['вершки',200,'мл'],['цибуля',1,'шт'],['часник',2,'зуб.'],['вершкове масло',20,'г'],['сир твердий',40,'г'],['паприка',1,'ч.л.'],['вода',400,'мл',1],['сіль',0,'',1],['чорний перець мелений',0,'',1]],st:[['Рис промий, залий 400 мл підсоленої води, доведи до кипіння, накрий і вари на малому вогні.',900],['Філе наріж смужками, посоли, поперчи й посип паприкою. Цибулю дрібно наріж, часник подрібни.'],['Обсмаж філе на вершковому маслі до золотистого кольору.',360],['Додай цибулю й часник і смаж до м’якості.',180],['Влий вершки, додай натертий сир і туши на малому вогні, поки соус загусне.',420],['Подавай курку з соусом поверх рису.']],tp:'Вершки не доводь до сильного кипіння: соус може розшаруватися.'},
+{id:29,c:2,n:'Запечена цвітна капуста з сиром',e:'🥦',t:45,d:1,s:3,g:'vg',i:[['цвітна капуста',1,'шт'],['сир твердий',100,'г'],['яйця',2,'шт'],['вершки',100,'мл'],['часник',2,'зуб.'],['олія для форми',1,'ст.л.',1],['сіль',0,'',1],['чорний перець мелений',0,'',1],['мускатний горіх мелений',0,'',1]],st:[['Розігрій духовку до 190 °C. Капусту розбери на суцвіття.'],['Бланшуй суцвіття в підсоленому окропі, потім добре обсуши.',300],['Збий яйця з вершками, подрібненим часником, сіллю, перцем і мускатом. Додай половину натертого сиру.'],['Виклади капусту у змащену олією форму й залий яєчною сумішшю.'],['Посип рештою сиру й запікай до золотистої скоринки.',1500],['Дай постояти кілька хвилин, щоб запіканка стала щільнішою, і подавай.',300]],tp:'Добре обсуши суцвіття після бланшування: зайва вода зробить запіканку рідкою.'},
+{id:10,c:3,n:'Авокадо-тост із яйцем',e:'🥑',t:10,d:1,s:1,g:'vp',i:[['хліб',2,'скибки'],['авокадо',1,'шт'],['яйця',2,'шт'],['лимонний сік',1,'ч.л.'],['сіль',0,'',1]],st:[['Звари яйця круто.',420],['Підсмаж хліб у тостері чи на сухій пательні.'],['Розімни авокадо з соком і сіллю, намаж на хліб.'],['Виклади зверху яйця скибочками.']]},
+{id:11,c:3,n:'Гарячий бутерброд із сиром і шинкою',e:'🥪',t:10,d:1,s:2,g:'',i:[['хліб',4,'скибки'],['шинка',100,'г'],['сир твердий',100,'г'],['вершкове масло',10,'г']],st:[['Змасти хліб, поклади шинку й сир, накрий другою скибкою.'],['Смаж на сухій пательні під кришкою з першого боку.',120],['Переверни й смаж із другого.',120]]},
+{id:12,c:3,n:'Хумус з овочевими паличками',e:'🥕',t:10,d:1,s:3,g:'vg',i:[['нут консервований',400,'г'],['лимонний сік',2,'ст.л.'],['часник',1,'зуб.'],['олія',3,'ст.л.',1],['морква',2,'шт'],['огірок',1,'шт'],['сіль',0,'',1]],st:[['Злий рідину з нуту, трохи залиш.'],['Збий нут, сік, часник, олію й сіль блендером, додаючи рідину до кремової текстури.'],['Наріж моркву й огірок паличками та подавай.']]},
+{id:13,c:3,n:'Брускета з помідорами',e:'🍅',t:10,d:1,s:2,g:'v',i:[['багет',4,'скибки'],['помідор',2,'шт'],['часник',1,'зуб.'],['базилік',5,'г'],['олія',1,'ст.л.',1],['сіль',0,'',1]],st:[['Підсуш скибки багета в духовці чи на сухій пательні.',180],['Натри хліб часником.'],['Наріж помідори кубиками, змішай з олією, сіллю й базиліком.'],['Виклади суміш на хліб.']]},
+{id:14,c:3,n:'Сендвіч із тунцем і огірком',e:'🥪',t:10,d:1,s:2,g:'p',i:[['хліб',4,'скибки'],['тунець консервований',160,'г'],['огірок',1,'шт'],['майонез',2,'ст.л.'],['салат',4,'листки'],['сіль',0,'',1]],st:[['Розімни тунець виделкою з майонезом.'],['Наріж огірок кружальцями.'],['Збери: хліб, салат, тунець, огірок, хліб.']]},
+{id:15,c:3,n:'Клаб-сендвіч із куркою',e:'🥪',t:20,d:2,s:2,g:'p',i:[['хліб',6,'шт'],['куряче філе',200,'г'],['помідор',1,'шт'],['сир твердий',60,'г'],['салат',4,'листки'],['майонез',2,'ст.л.'],['олія',1,'ст.л.',1],['сіль',0,'',1]],st:[['Наріж філе тонкими пластами, посоли й смаж із двох боків.',480],['Підсмаж хліб.'],['Змасти хліб майонезом, збери шарами: салат, курка, помідор, сир.'],['Розріж навпіл по діагоналі.']]},
+{id:16,c:3,n:'Смажені рулетики з лаваша із сиром і зеленню',e:'🌯',t:15,d:1,s:3,g:'v',i:[['лаваш',2,'шт'],['сир кисломолочний',200,'г'],['сир твердий',80,'г'],['зелень',30,'г'],['часник',1,'зуб.'],['вершкове масло',10,'г'],['сіль',0,'',1]],st:[['Змішай кисломолочний сир із натертим твердим сиром, дрібно посіченою зеленню, подрібненим часником і щіпкою солі.'],['Розріж кожен лаваш навпіл, намаж начинку рівним шаром, лишивши край 2 см.'],['Щільно скрути рулетики, край змасти водою, щоб склеїти.'],['Розігрій пательню з маслом на середньому вогні й клади рулетики швом донизу.'],['Смаж до золотистої скоринки, перевертаючи, щоб підрум’янилися з усіх боків.',360],['Дай відпочити, розріж навскіс і подавай гарячими.',120]],tp:'Не клади забагато начинки: рулетики легше скручувати, а сир не витече на пательню.'},
+{id:17,c:3,n:'Банановий тост з арахісовою пастою',e:'🍌',t:5,d:1,s:1,g:'vp',i:[['хліб',2,'скибки'],['арахісова паста',2,'ст.л.'],['банан',1,'шт'],['мед',1,'ч.л.']],st:[['Підсмаж хліб.'],['Намаж арахісову пасту.'],['Виклади банан кружальцями й полий медом.']]},
+{id:18,c:3,n:'Гуакамоле з чипсами',e:'🥑',t:10,d:1,s:3,g:'v',i:[['авокадо',2,'шт'],['помідор',1,'шт'],['цибуля',0.5,'шт'],['лайм',1,'шт'],['чипси тортілья',100,'г'],['сіль',0,'',1]],st:[['Розімни авокадо виделкою.'],['Дрібно наріж помідор і цибулю, додай до авокадо.'],['Додай сік лайма й сіль, перемішай.'],['Подавай із чипсами.']]},
+{id:19,c:3,n:'Йогурт із гранолою й ягодами',e:'🍓',t:5,d:1,s:1,g:'v',i:[['йогурт натуральний',200,'г'],['гранола',40,'г'],['ягоди',100,'г'],['мед',1,'ч.л.']],st:[['Виклади йогурт у склянку чи піалу.'],['Додай гранолу й ягоди.'],['Полий медом.']]},
+{id:20,c:3,n:'Домашній попкорн',e:'🍿',t:10,d:1,s:2,g:'vg',i:[['кукурудза для попкорну',80,'г'],['олія',2,'ст.л.',1],['сіль',0,'',1]],st:[['Налий олію в каструлю з кришкою, додай кілька зерен і розігрій.'],['Висип решту зерен, накрий кришкою й тримай на середньому вогні, струшуючи.',180],['Коли пауза між «пострілами» стане 2–3 секунди, зніми з вогню.'],['Посоли й перемішай.']]}
+];
+var DL=['','Легко','Середньо','Складно'];
+var G=[['cat',[[-1,'Усі'],[0,'Сніданки'],[1,'Обіди'],[2,'Вечері'],[3,'Бутерброди і перекуси']]],['time',[[0,'Будь-який час'],[1,'до 10 хв'],[2,'15–30 хв'],[3,'понад 30 хв']]],['diff',[[0,'Будь-яка складність'],[1,'Легко'],[2,'Середньо'],[3,'Складно']]],['diet',[['v','Вегетаріанське'],['g','Без глютену'],['p','Високобілкове']]]];
+var F=ld('fav',[]),SH=ld('sh',[]),H=ld('have',{}),S={cat:-1,time:0,diff:0,diet:[],q:'',fav:false},cur=null,P=1,ci=0,wl=null,T=[],tid=0;
+var dt=$('dt'),ck=$('ck'),sh=$('sh'),tb=$('tb');
+function fm(n){return String(Math.round(n*10)/10).replace('.',',')}
+function am(x,k){return x[1]?fm(x[1]*k)+' '+x[2]:'до смаку'}
+function tf(s){return s/60+' хв'}
+function pass(r){var t=S.time;return!r.ai&&(S.cat<0||r.c==S.cat)&&(!t||(t==1?r.t<=10:t==2?(r.t>10&&r.t<=30):r.t>30))&&(!S.diff||r.d==S.diff)&&S.diet.every(function(x){return r.g.indexOf(x)>=0})&&(!S.fav||F.indexOf(r.id)>=0)}
+function fr(){
+  Array.prototype.forEach.call($('fl').querySelectorAll('button'),function(b){var k=b.dataset.k,v=b.dataset.v;b.classList.toggle('on',k=='diet'?S.diet.indexOf(v)>=0:String(S[k])==v)});
+  var w=S.q.toLowerCase().split(/[\s,;]+/).filter(function(x){return x.length>2}).map(function(x){return x.slice(0,Math.max(3,x.length-2))});
+  var a=R.filter(pass).map(function(r){var k=r.i.filter(function(x){return!x[3]});var m=w.length?k.filter(function(x){return w.some(function(s){return x[0].toLowerCase().indexOf(s)>=0})}).length:0;return{r:r,m:m,n:k.length}});
+  if(w.length)a=a.filter(function(o){return o.m}).sort(function(x,y){return y.m/y.n-x.m/x.n});
+  $('ls').innerHTML=a.length?a.map(function(o){var r=o.r;return'<button class="cd" data-id="'+r.id+'">'+tl(r)+'<div class="bd"><b>'+r.n+'</b><span class="mu">⏱ '+r.t+' хв · '+DL[r.d]+(F.indexOf(r.id)>=0?' · ♥':'')+'</span>'+(w.length?'<span class="mt">Є '+o.m+' з '+o.n+' продуктів</span>':'')+'</div></button>'}).join(''):'<p class="mu">Нічого не знайдено. Спробуй змінити фільтри або список продуктів.</p>';
+  $('bf').classList.toggle('on',S.fav);$('n').textContent=SH.length;
+}
+$('fl').innerHTML=G.map(function(g){return'<div class="ch">'+g[1].map(function(o){return'<button data-k="'+g[0]+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'}).join('');
+$('fl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,v=b.dataset.v;if(k=='diet'){var i=S.diet.indexOf(v);i<0?S.diet.push(v):S.diet.splice(i,1)}else S[k]=+v;fr()};
+$('q').oninput=function(){S.q=this.value;fr()};
+$('bf').onclick=function(){S.fav=!S.fav;fr()};
+$('ls').onclick=function(e){var b=e.target.closest('.cd');if(!b)return;cur=R.filter(function(r){return r.id==b.dataset.id})[0];P=cur.s;dr();dt.hidden=false;dt.scrollTop=0};
+function dr(){
+  var r=cur,k=P/r.s,top=dt.scrollTop;
+  dt.innerHTML='<div class="dh"><button id="db">← Назад</button><button id="df">'+(F.indexOf(r.id)>=0?'♥ В обраному':'♡ В обране')+'</button></div>'+tl(r,1)+'<div class="dc"><h2>'+r.n+'</h2><p class="mu">⏱ '+r.t+' хв · '+DL[r.d]+'</p><div class="sv"><button data-p="-1" aria-label="Менше порцій">−</button><b>'+P+' порц.</b><button data-p="1" aria-label="Більше порцій">+</button></div><h3>Інгредієнти</h3><ul class="il">'+r.i.map(function(x,j){return'<li><button class="ig'+(H[x[0]]?' h':'')+'" data-j="'+j+'"><span>'+x[0]+'</span><i>'+am(x,k)+'</i></button></li>'}).join('')+'</ul><p class="mu">Торкнись продукту, який уже є вдома, і він викреслиться.</p><div class="ac"><button class="pr" id="dk">▶ Готую зараз</button><button id="da">🛒 Додати відсутнє в покупки</button><button id="dp">📷 Своє фото</button></div><h3>Приготування</h3><ol class="sl">'+r.st.map(function(s,j){return'<li>'+s[0]+(s[1]?' <button class="tm" data-j="'+j+'">⏱ '+tf(s[1])+'</button>':'')+'</li>'}).join('')+'</ol>'+(r.tp?'<p class="tip">💡 '+r.tp+'</p>':'')+'</div>';
+  dt.scrollTop=top;
+}
+dt.onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;var r=cur;
+  if(b.id=='db'){dt.hidden=true;fr()}
+  else if(b.id=='df'){var i=F.indexOf(r.id);i<0?F.push(r.id):F.splice(i,1);sv('fav',F);dr()}
+  else if(b.dataset.p){P=Math.max(1,Math.min(20,P+ +b.dataset.p));dr()}
+  else if(b.classList.contains('ig')){var n=r.i[b.dataset.j][0];if(H[n])delete H[n];else H[n]=1;sv('have',H);dr()}
+  else if(b.id=='dp'){$('pf').click()}
+  else if(b.id=='dk'){ci=0;cr();ck.hidden=false;try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l},function(){})}catch(x){}}
+  else if(b.id=='da'){var k=P/r.s;r.i.forEach(function(x){if(x[3]||H[x[0]])return;var s=x[0]+' — '+am(x,k);if(SH.indexOf(s)<0)SH.push(s)});sv('sh',SH);$('n').textContent=SH.length;b.textContent='✓ Додано в покупки'}
+  else if(b.classList.contains('tm')){var j=+b.dataset.j;at(r.e+' Крок '+(j+1),r.st[j][1])}
+};
+function cr(){
+  var r=cur,s=r.st[ci],L=r.st.length-1;
+  ck.innerHTML='<div class="ct"><span>'+r.n+' · '+(ci+1)+'/'+(L+1)+'</span><button id="cx" aria-label="Закрити">✕</button></div><div class="cs">'+s[0]+'</div>'+(s[1]?'<button class="tm big">⏱ Таймер '+tf(s[1])+'</button>':'')+'<div class="cn"><button id="cb"'+(ci?'':' disabled')+'>← Назад</button><button id="cf" class="pr">'+(ci<L?'Далі →':'Готово ✓')+'</button></div>';
+}
+ck.onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id=='cx'||(b.id=='cf'&&ci>=cur.st.length-1)){ck.hidden=true;if(wl){try{wl.release()}catch(x){}wl=null}}
+  else if(b.id=='cf'){ci++;cr()}
+  else if(b.id=='cb'){ci--;cr()}
+  else if(b.classList.contains('tm'))at(cur.e+' Крок '+(ci+1),cur.st[ci][1]);
+};
+function beep(){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},700);if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}}
+function at(l,s){T.push({id:++tid,l:l,e:Date.now()+s*1000,d:0});tr()}
+function tr(){tb.innerHTML=T.map(function(t){return'<div class="tt'+(t.d?' dn':'')+'" id="r'+t.id+'"><span>'+t.l+'</span><b id="t'+t.id+'"></b><button data-t="'+t.id+'" aria-label="Прибрати таймер">✕</button></div>'}).join('');tk()}
+function tk(){T.forEach(function(t){var s=Math.max(0,Math.ceil((t.e-Date.now())/1000)),b=$('t'+t.id);if(!t.d&&!s){t.d=1;beep();var el=$('r'+t.id);if(el)el.classList.add('dn')}if(b)b.textContent=t.d?'Готово!':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}
+setInterval(tk,500);
+tb.onclick=function(e){var b=e.target.closest('button');if(b){T=T.filter(function(t){return t.id!=b.dataset.t});tr()}};
+function sr(){
+  sh.innerHTML='<div class="dh"><button id="sx">← Назад</button><b>Список покупок</b></div><div class="dc">'+(SH.length?'<ul class="il">'+SH.map(function(x,j){return'<li class="sr"><span>'+x+'</span><button data-j="'+j+'" aria-label="Видалити">✕</button></li>'}).join('')+'</ul><div class="ac"><button class="pr" id="sc">📋 Копіювати текст</button><button id="sd">Очистити</button></div>':'<p class="mu">Список порожній. Відкрий рецепт і додай відсутні інгредієнти.</p>')+'</div>';
+  $('n').textContent=SH.length;
+}
+function cp(b){
+  var t=SH.map(function(x){return'• '+x}).join('\n');
+  function ok(){b.textContent='✓ Скопійовано'}
+  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+}
+$('bs').onclick=function(){sr();sh.hidden=false};
+sh.onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id=='sx'){sh.hidden=true;fr()}
+  else if(b.id=='sd'){SH=[];sv('sh',SH);sr()}
+  else if(b.id=='sc')cp(b);
+  else if(b.dataset.j){SH.splice(+b.dataset.j,1);sv('sh',SH);sr()}
+};
+var PH=ld('ph',{}),AN=100;
+function tl(r,b){var p=PH[r.id];return'<div class="tl'+(b?' big':'')+' c'+r.c+'"'+(p?' style="background-image:url('+p+');background-size:cover;background-position:center"':'')+'>'+(p?'':r.e)+'</div>'}
+function esc(s){return String(s).replace(/[&<>"'`]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+$('pf').onchange=function(){var f=this.files[0],id=cur&&cur.id;this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,700/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);PH[id]=c.toDataURL('image/jpeg',.75);sv('ph',PH);dr()};im.src=rd.result};rd.readAsDataURL(f)};
+function tab(a){$('v1').hidden=a;$('v2').hidden=!a;$('tr').classList.toggle('on',!a);$('ta').classList.toggle('on',!!a)}
+$('tr').onclick=function(){tab(0)};$('ta').onclick=function(){tab(1)};
+$('ao').onclick=$('ls').onclick;
+var D=[['яйц','E',4,'шт'],['хліб','B',4,'скибки'],['батон','B',4,'скибки'],['багет','B',4,'скибки'],['лаваш','B',2,'шт'],['гречк','G',150,'г'],['рис','G',150,'г'],['макарон','G',200,'г'],['спагет','G',200,'г'],['пшон','G',150,'г'],['картоп','G',500,'г'],['вівсян','O',100,'г'],['кур','P',300,'г'],['філе','P',300,'г'],['шинк','P',100,'г'],['ковбас','P',150,'г'],['сосис','P',200,'г'],['тунец','P',160,'г'],['лосос','P',300,'г'],['риб','P',300,'г'],['фарш','P',300,'г'],['бекон','P',100,'г'],['сир','D',60,'г'],['молок','L',200,'мл'],['йогурт','Y',200,'г'],['помідор','V',2,'шт'],['огірк','V',2,'шт'],['огірок','V',2,'шт'],['морк','V',1,'шт'],['перец','V',1,'шт'],['перц','V',1,'шт'],['цибул','V',1,'шт'],['кабач','V',1,'шт'],['капуст','V',200,'г'],['броколі','V',200,'г'],['баклаж','V',1,'шт'],['гриб','V',200,'г'],['печериц','V',200,'г'],['шпинат','V',100,'г'],['салат','V',100,'г'],['банан','S',1,'шт'],['яблук','S',1,'шт'],['ягод','S',100,'г'],['мед','S',1,'ч.л.'],['авокадо','A',1,'шт']];
+function w(x){return x.w}
+function cls(t){var g={un:[]};t.toLowerCase().split(/[\s,;]+/).filter(function(x){return x.length>2}).forEach(function(s){var d=null;for(var i=0;i<D.length;i++)if(s.indexOf(D[i][0])==0){d=D[i];break}if(!d){g.un.push(esc(s));return}(g[d[1]]=g[d[1]]||[]).push({w:esc(s),a:d[2],u:d[3]})});return g}
+function q(it,k){var v=it.a*k,m=it.u=='г'||it.u=='мл';return[it.w,m?Math.max(10,Math.round(v/10)*10):Math.max(1,Math.round(v)),it.u]}
+function qq(a,n,k){return a.slice(0,n).map(function(z){return q(z,k)})}
+function ls(a,n){return a.slice(0,n).map(w).join(', ')}
+function mk(g){
+  var o=[],E=g.E||[],B=g.B||[],G=g.G||[],P=g.P||[],V=g.V||[],Dd=g.D||[],L=g.L||[],Y=g.Y||[],S=g.S||[],A=g.A||[],O=g.O||[],oil=['олія',1,'ст.л.',1],salt=['сіль',0,'',1],x;
+  var rp=P.filter(function(z){return/^(шинк|ковбас|тунец)/.test(z.w)});
+  if(E.length){x=rp.concat(V).slice(0,3);
+    o.push({n:'Омлет'+(x.length||Dd.length?' — '+ls(x.concat(Dd),4):''),e:'🍳',t:15,i:[q(E[0],1)].concat(qq(L,1,.3),qq(x,3,.5),qq(Dd,1,1),[oil,salt]),st:[['Збий яйця'+(L.length?' з молоком':'')+' і дрібкою солі.',0]].concat(x.length?[['Дрібно наріж ('+ls(x,3)+') і обсмаж на олії.',240]]:[],[['Влий яйця, накрий кришкою й смаж на малому вогні.',240]],Dd.length?[['Посип сиром і дай розплавитись.',60]]:[],[['Подавай гарячим.',0]])});}
+  if(B.length){x=rp.concat(Dd,V,A,E).slice(0,4);
+    o.push({n:'Бутерброд'+(x.length?' — '+ls(x,4):''),e:'🥪',t:10,i:[q(B[0],1)].concat(qq(rp,1,.5),qq(Dd,1,1),qq(V,2,.5),qq(A,1,.5),qq(E,1,.5),[salt]),st:(E.length?[['Звари яйця круто.',420]]:[]).concat([['Підсмаж хліб у тостері чи на сухій пательні.',0]],A.length?[['Розімни авокадо виделкою з сіллю.',0]]:[],x.length?[['Наріж тонкими скибочками: '+ls(x,4)+'.',0]]:[],[['Збери бутерброди.',0]],Dd.length?[['За бажанням розігрій на сухій пательні під кришкою, щоб сир розплавився.',120]]:[])});}
+  if(G.length){var b=G.filter(function(z){return z.w.indexOf('картоп')<0})[0]||G[0],pt=b.w.indexOf('картоп')==0,pa=/^(макарон|спагет)/.test(b.w);x=P.slice(0,1).concat(V.slice(0,3));
+    o.push({n:b.w.charAt(0).toUpperCase()+b.w.slice(1)+(x.length?' — '+ls(x,4):''),e:'🍛',t:35,i:[q(b,1)].concat(qq(P,1,.6),qq(V,3,.5),qq(Dd,1,1),[oil,salt],pt||pa?[]:[['вода',400,'мл',1]]),st:[pt?['Скибочки картоплі смаж на олії до золотистої скоринки.',900]:pa?['Звари у підсоленій воді до готовності.',540]:['Промий крупу, залий водою (1 до 2), доведи до кипіння й вари під кришкою на малому вогні.',900]].concat(P.length?[['Смаж на олії до золотистого кольору: '+P[0].w+'.',420]]:[],V.length?[['Додай овочі ('+ls(V,3)+') і смаж.',300]]:[],[['З’єднай усе, посоли, прогрій хвилину.',60]],Dd.length?[['Посип сиром.',0]]:[])});}
+  x=V.filter(function(z){return!/^(гриб|печериц|баклаж|кабач)/.test(z.w)}).concat(rp.slice(0,1),E.slice(0,1),Dd.slice(0,1)).slice(0,5);
+  if(x.length>1&&x.some(function(z){return/^(помідор|огірк|огірок|капуст|морк|перец|перц|шпинат|салат|броколі|цибул)/.test(z.w)}))o.push({n:'Салат — '+ls(x,5),e:'🥗',t:10,i:qq(x,5,.6).concat([oil,salt]),st:(E.length?[['Звари яйця круто.',420]]:[]).concat([['Наріж інгредієнти кубиками чи соломкою.',0],['Заправ олією, посоли й обережно перемішай.',0],['Дай постояти кілька хвилин і подавай.',0]])});
+  if(O.length||(S.length&&(Y.length||L.length))){x=S.slice(0,3);
+    o.push(O.length?{n:'Вівсянка'+(x.length?' — '+ls(x,3):''),e:'🥣',t:10,i:[q(O[0],1)].concat(L.length?qq(L,1,2):[['вода',350,'мл',1]],qq(x,3,.7)),st:[['Залий пластівці молоком чи водою й вари, помішуючи.',300]].concat(x.length?[['Додай '+ls(x,3)+'.',0]]:[])}:{n:'Йогурт-боул — '+ls(x,3),e:'🍓',t:5,i:[q(Y[0]||L[0],1)].concat(qq(x,3,.7)),st:[['Виклади в піалу.',0],['Додай '+ls(x,3)+'.',0]]});}
+  return o;
+}
+function cdh(r,x){return'<button class="cd" data-id="'+r.id+'">'+tl(r)+'<div class="bd"><b>'+r.n+'</b><span class="mu">⏱ '+r.t+' хв</span>'+(x?'<span class="mt">'+x+'</span>':'')+'</div></button>'}
+$('ag').onclick=function(){
+  var t=$('ai').value.trim(),o=$('ao');
+  if(!t){o.textContent='Спочатку напиши, які в тебе є продукти.';return}
+  var g=cls(t),ws=t.toLowerCase().split(/[\s,;]+/).filter(function(x){return x.length>2}).map(function(x){return x.slice(0,Math.max(3,x.length-2))});
+  R=R.filter(function(r){return!r.ai});
+  var a=mk(g).map(function(r){r.id=++AN;r.c=3;r.d=1;r.s=2;r.g='';r.ai=1;R.push(r);return r});
+  var c=R.filter(function(r){return!r.ai}).map(function(r){var k=r.i.filter(function(x){return!x[3]}),mi=k.filter(function(x){return!ws.some(function(s){return x[0].toLowerCase().indexOf(s)>=0})}).map(function(x){return x[0]});return{r:r,m:k.length-mi.length,n:k.length,mi:mi}}).filter(function(z){return z.m}).sort(function(x,y){return y.m/y.n-x.m/x.n}).slice(0,4);
+  var h='';
+  if(a.length)h+='<h3>Ідеї з твоїх продуктів</h3><div class="gr">'+a.map(function(r){return cdh(r,'')}).join('')+'</div>';
+  if(c.length)h+='<h3>Найближчі рецепти</h3><div class="gr">'+c.map(function(z){return cdh(z.r,z.mi.length?'Є '+z.m+' з '+z.n+'. Не вистачає: '+z.mi.slice(0,3).join(', ')+(z.mi.length>3?'…':''):'Є все потрібне!')}).join('')+'</div>';
+  if(!a.length&&!c.length)h='<p class="mu">Нічого не знайшов. Спробуй вписати більше продуктів, наприклад: яйця, сир, хліб, помідор.</p>';
+  if(g.un.length)h+='<p class="mu">Не знаю, як використати: '+g.un.join(', ')+'.</p>';
+  o.innerHTML=h;
+};
+var th=ld('th',0);if(th)document.documentElement.dataset.theme=th;
+$('bt').onclick=function(){var d=document.documentElement,dark=(d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark';d.dataset.theme=dark?'light':'dark';sv('th',d.dataset.theme)};
+fr();
+})();
+</script>
+</body>
+</html>
